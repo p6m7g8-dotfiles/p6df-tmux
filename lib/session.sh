@@ -33,8 +33,10 @@ p6df::modules::tmux::session::attach() {
   local session="$1"
 
   p6df::modules::tmux::cmd attach -d -t "$session"
+  local rc=$?
 
-  p6_return_void
+  # a missing session must be a non zero status so make can create it
+  return $rc
 }
 
 ######################################################################
@@ -52,8 +54,8 @@ p6df::modules::tmux::session::make() {
   local session="$1"
   local cmd="$2"
 
-  p6df::modules::tmux::attach "$session" ||
-    p6df::modules::tmux::new "$session" "$cmd"
+  p6df::modules::tmux::session::attach "$session" ||
+    p6df::modules::tmux::session::new "$session" "$cmd"
 
   p6_return_void
 }

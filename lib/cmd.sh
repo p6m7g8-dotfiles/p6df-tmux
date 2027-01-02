@@ -13,6 +13,8 @@ p6df::modules::tmux::cmd() {
   shift 0
 
   tmux "$@"
+  local rc=$?
 
-  p6_return_void
+  # pass tmux's exit status through to the caller
+  return $rc
 }

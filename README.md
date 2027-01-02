@@ -72,9 +72,11 @@ TODO: Add a short summary of this module.
 │   ├── cmd.sh
 │   └── session.sh
 ├── README.md
-└── share
+├── share
+└── t
+    └── session.sh
 
-3 directories, 4 files
+4 directories, 5 files
 ```
 
 ## Author
